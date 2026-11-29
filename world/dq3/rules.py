@@ -45,7 +45,7 @@ HAS_SUNSTONE = Has("Sunstone")
 HAS_SWORD_OF_KINGS = Has("Sword of Kings")
 HAS_AURORAL_HELM = Has("Auroral Helm")
 HAS_GRINGHAM_WHIP = Has("Gringham Whip")
-HAS_FADING_JENNY = Has("Fading Jenny")
+HAS_FADING_JENNY = Has("Fading Jenny") | Has("Tracker_GlitchLogic") # Low chance to drop a Fading Jenny from one enemy
 HAS_MODMORE_ROD = Has("Modmore Rod")
 HAS_ALL_MEDALS = Has("Mini Medal", count=FromOption(RequiredMedalsAmount))
 HAS_RAINBOW_DROP = (OptionFilter(VictoryGoal, "zoma_medals", "ne") & Has("Rainbow Drop")) | (OptionFilter(VictoryGoal, "zoma_medals", "eq") & HAS_ALL_MEDALS)

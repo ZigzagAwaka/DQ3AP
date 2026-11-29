@@ -30,6 +30,9 @@ class DQ3World(World):
     # The starting region of the game
     origin_region_name = "Aliahan"
 
+    # The name of the "glitched logic" event item used by Trackers
+    glitches_item_name = "Tracker_GlitchLogic"
+
     # Called by the generator to create regions
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -45,6 +48,8 @@ class DQ3World(World):
 
     # Called by the generator to create a specific given item
     def create_item(self, name: str) -> items.DQ3Item:
+        if name == "Tracker_GlitchLogic":
+            return items.DQ3Item(name, items.ItemClassification.progression, None, self.player)
         return items.create_item_with_correct_classification(self, name)
     
     # Called by the generator to create a random filler item
