@@ -118,7 +118,7 @@ function OpenFieldTopFromTitleAfterLevelVisible(BeginOverlap, table, ...)
     mapCheckName = mapCheckName .. "\n" .. "DEATHLINK_SEND_SIGNAL_1"
   end
   AP.SetMapInfo("map_entry_point", tostring(_startPointName), "in_battle", "0")
-  AP.CheckLocation(mapCheckName)
+  AP.CheckLocation(mapCheckName .. "\n" .. tostring(_mapId))
   -- AP end
   ResumeTransition()
   StartTransitionTime(_mapId)
@@ -356,6 +356,7 @@ end
 
 function TransitionLevelImpl(_PrevMapId, _MapId, _StartPointName, _FadeTime, _Orientation, _PlayerType, _IsPlayBGM, _SpawnX, _SpawnY, _FadeType)
   AP.SetMapInfo("map_entry_point", tostring(_StartPointName)) -- AP
+  AP.CheckLocation(tostring(_MapId)) -- AP
   local isField = IsFieldMapId(_MapId)
   AddTransitionTime(_MapId, "LoadingStart")
   PlaySimpleLoadingUI()

@@ -217,6 +217,23 @@ bool APClient::CheckHint(const std::string& locationName)
 }
 
 
+void APClient::SendMapData(const std::string& mapId)
+{
+    Json::FastWriter json;
+    std::string value = json.write(Json::Value(mapId));
+    std::string defaultValue = json.write(Json::Value(""));
+
+    AP_SetServerDataRequest request{};
+    request.key = "Slot:" + std::to_string(AP_GetPlayerID()) + ":Current Map";
+    request.operations.push_back({"replace", &value});
+    request.default_value = &defaultValue;
+    request.type = AP_DataType::Raw;
+    request.want_reply = false;
+
+    AP_SetServerData(&request);
+}
+
+
 bool APClient::CheckSignal(const std::string& locationName)
 {
     if (locationName == "STORED_INVENTORY_SIGNAL_0")
@@ -254,6 +271,13 @@ bool APClient::CheckSignal(const std::string& locationName)
             logger.LogInConsole("Sending DeathLink...");
             AP_DeathLinkSend();
         }
+        return true;
+    }
+    if (locationName.compare(0, 7, "MAPLIST") == 0)
+    {
+        // sends data to the server notifying a changing map (map auto tab)
+        //logger.LogInConsole("Map tab: " + locationName);
+        SendMapData(locationName);
         return true;
     }
     return false;

@@ -12,6 +12,7 @@
 #include <vector>
 #include <unordered_map>
 #include <tuple>
+#include <json/json.h>
 
 
 /// @brief Archipelago client wrapper using APCpp
@@ -71,6 +72,10 @@ public:
     /// @param locationName The name of the given location to check
     /// @return True if the location is a hint or else false
     bool CheckHint(const std::string& locationName);
+
+    /// @brief Sends the current map id to the server to manage map auto tabbing
+    /// @param mapId The string id of the map to send
+    void SendMapData(const std::string& mapId);
 
     /// @brief Checks if the given location name is a signal, and if so then execute the correct signal action
     /// @param locationName The name of the given location to check

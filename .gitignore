@@ -72,6 +72,7 @@ _utils
 .vscode
 dq3ap
 external
+map/*
 LuaScript/*.lnk
 LuaScript/*.lub
 LuaScript/LuaEvents/*.lub
