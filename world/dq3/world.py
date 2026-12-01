@@ -1,12 +1,26 @@
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, ClassVar
+from settings import Group, FilePath
 
 # Import base Archipelago modules
 from worlds.AutoWorld import World
 
 # Import local files
-from . import items, locations, regions, rules
+from . import items, locations, regions, rules, tracker
 from . import options as dq3_options
+
+
+# Main settings for DQ3World
+class DQ3Settings(Group):
+
+    class TrackerPackPath(FilePath):
+        """
+        Path to the user's DQ3 Maps Pack used by trackers.
+        """
+        required = False
+        ut_dialog_name = "Select DQ3 Maps Pack zip file"
+
+    tracker_pack_path: TrackerPackPath | str = TrackerPackPath()
 
 
 # Main Apworld class
@@ -18,10 +32,11 @@ class DQ3World(World):
 
     game = "Dragon Quest III HD-2D Remake"
 
-    # Associate options
+    # Associate options and settings
     web = dq3_options.DQ3WebWorld()
     options_dataclass = dq3_options.DQ3Options
     options: dq3_options.DQ3Options
+    settings: ClassVar[DQ3Settings]
 
     # Locations and items name to ID mappings
     location_name_to_id = locations.LOCATION_NAME_TO_ID
@@ -31,7 +46,10 @@ class DQ3World(World):
     origin_region_name = "Aliahan"
 
     # The name of the "glitched logic" event item used by Trackers
-    glitches_item_name = "Tracker_GlitchLogic"
+    glitches_item_name = "Tracker_GlitchAccess"
+
+    # The map of defined options for Trackers
+    tracker_world: ClassVar[dict[str, Any]] = tracker.TRACKER_MAP
 
     # Called by the generator to create regions
     def create_regions(self) -> None:
@@ -48,7 +66,7 @@ class DQ3World(World):
 
     # Called by the generator to create a specific given item
     def create_item(self, name: str) -> items.DQ3Item:
-        if name == "Tracker_GlitchLogic":
+        if name == "Tracker_GlitchAccess":
             return items.DQ3Item(name, items.ItemClassification.progression, None, self.player)
         return items.create_item_with_correct_classification(self, name)
     
