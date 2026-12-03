@@ -1,9 +1,8 @@
 from __future__ import annotations
 from typing import Any
 
+import re
 
-# The latest valid int map id, if any
-latest_map = -1
 
 # String(ingame) to int(tracker) maps mapping
 map_mapping: dict[str, int] = {
@@ -12,16 +11,25 @@ map_mapping: dict[str, int] = {
 }
 
 
+# Extracts the map id from the given data
+# Gets in order: area type, area number, map type, map number, map section
+def extract_id(data: Any) -> tuple[str, str, str, str, str] | None:
+    map_id = data[8:] if len(data) > 8 else ""
+    match = re.match(r"([A-Z])(\d{2})([A-Z])(\d{2})(\d{2})", map_id)
+    return match.groups() if match else None
+
+
 # Uses map_mapping to convert the map id
 def map_page_index(data: Any) -> int:
-    map_id = map_mapping.get(data, -1)
-    if map_id == -1:
-        if latest_map != -1:
-            map_id = latest_map
-        else:
-            map_id = 0
-    latest_map = map_id
-    return map_id
+    # map_id = map_mapping.get(data, -1)
+    # if map_id == -1:
+    #     if latest_map != -1:
+    #         map_id = latest_map
+    #     else:
+    #         map_id = 0
+    # latest_map = map_id
+    # return map_id
+    return 0
 
 
 # Defines the configurable options for the tracker_world field
