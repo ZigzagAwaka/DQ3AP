@@ -105,7 +105,7 @@ If you check a location then turn off the game without saving (or reloading a pr
 
 If you receive an item then turn off the game without saving (or reloading a previous save) then the item will be lost (use Archipelago server admin commands to get it back).
 
-Loading the latest auto save could also prevent you from losing items as those are being performed automatically when you receive an item, so you can also reload the latest auto save if you ever need it.
+Loading the latest auto save may also be used to prevent you from losing items as those are being performed automatically when you receive an item, so you can also reload the latest auto save if you ever need it. For example, if your party is wiped out in a battle you should reload the latest auto save (when being asked to do so) instead of respawning at the church.
 
 ### Is there a location tracker available ?
 
