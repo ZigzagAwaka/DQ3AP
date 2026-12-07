@@ -93,7 +93,7 @@ ALL_REGIONS: dict[str, list[Connect]] = {
         Connect("Pyramid"),
     ],
     "Nordy's Grotto": [
-        Connect("Central Overworld", rules.HAS_ROYAL_MISSIVE | rules.HAS_ULTIMATE_KEY | rules.HAS_SHIP | rules.HAS_BIRD)
+        Connect("Central Overworld", rules.HAS_ROYAL_MISSIVE)
     ],
     "Asham": [],
     "Desert Shrine": [],

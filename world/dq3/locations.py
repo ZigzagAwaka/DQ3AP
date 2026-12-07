@@ -232,12 +232,12 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Skyfell Tower] Chest 1 in final floor 6F": Info(191), #SEARCH_ShampaneTower_6F_TREASURE_NORMAL_0
     "[Skyfell Tower] Chest 2 in final floor 6F": Info(192), #SEARCH_ShampaneTower_6F_TREASURE_NORMAL_1
     # ----- Nordy's Grotto -----
-    "[Nordy's Grotto] Chest 1 in Nordy's room": Info(193), #SEARCH_NorudCave_B1F_TREASURE_NORMAL_0
-    "[Nordy's Grotto] Chest 2 in Nordy's room": Info(194), #SEARCH_NorudCave_B1F_TREASURE_NORMAL_1
-    "[Nordy's Grotto] Barrel near right entrance": Info(195, rules.HAS_ROYAL_MISSIVE | rules.HAS_ULTIMATE_KEY | rules.HAS_SHIP | rules.HAS_BIRD), #SEARCH_NorudCave_B1F_BARREL_1
-    "[Nordy's Grotto] Barrel in Nordy's room": Info(196), #SEARCH_NorudCave_B1F_BARREL_2
-    "[Nordy's Grotto] Hidden Ground on right wall in well": Info(197), #SEARCH_NorudCave_Well_GROUND_0
-    "[Nordy's Grotto] Hidden Ground on bottom left wall in well": Info(198), #SEARCH_NorudCave_Well_GROUND_1
+    "[Nordy's Grotto] Chest 1 in Nordy's room": Info(193, rules.HAS_THIEF_KEY), #SEARCH_NorudCave_B1F_TREASURE_NORMAL_0
+    "[Nordy's Grotto] Chest 2 in Nordy's room": Info(194, rules.HAS_THIEF_KEY), #SEARCH_NorudCave_B1F_TREASURE_NORMAL_1
+    "[Nordy's Grotto] Barrel near right entrance": Info(195, (rules.HAS_THIEF_KEY & rules.HAS_ROYAL_MISSIVE) | rules.HAS_ULTIMATE_KEY | rules.HAS_SHIP | rules.HAS_BIRD), #SEARCH_NorudCave_B1F_BARREL_1
+    "[Nordy's Grotto] Barrel in Nordy's room": Info(196, rules.HAS_THIEF_KEY), #SEARCH_NorudCave_B1F_BARREL_2
+    "[Nordy's Grotto] Hidden Ground on right wall in well": Info(197, rules.HAS_THIEF_KEY), #SEARCH_NorudCave_Well_GROUND_0
+    "[Nordy's Grotto] Hidden Ground on bottom left wall in well": Info(198, rules.HAS_THIEF_KEY), #SEARCH_NorudCave_Well_GROUND_1
     # ----- Asham -----
     "[Asham] Barrel between two houses left of the Item Shop": Info(199), #SEARCH_Ashalam_Out_BARREL_0
     "[Asham] Barrel in the top left corner": Info(200), #SEARCH_Ashalam_Out_BARREL_1
@@ -451,8 +451,8 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Tower of Transcendence] Pot in central room 4F": Info(393), #SEARCH_GarunaTower_4F_POT_0
     "[Tower of Transcendence] Chest in left room 5F": Info(394), #SEARCH_GarunaTower_5F_TREASURE_NORMAL_0
     # ----- Portoga Lighthouse -----
-    "[Portoga Lighthouse] Barrel on the left 2F": Info(395), #SEARCH_PortogaLight_2F_BARREL_0
-    "[Portoga Lighthouse] Chest on the bottom left 3F": Info(396), #SEARCH_PortogaLight_3F_TREASURE_NORMAL_0
+    "[Portoga Lighthouse] Barrel on the right 2F": Info(395), #SEARCH_PortogaLight_2F_BARREL_0
+    "[Portoga Lighthouse] Chest on the bottom right 3F": Info(396), #SEARCH_PortogaLight_3F_TREASURE_NORMAL_0
     #"[Portoga Lighthouse] Event": Info(397), #SEARCH_PortogaLight_4F_EVENT_0 # no items here
     "[Portoga Lighthouse] Pot on the top 4F": Info(398), #SEARCH_PortogaLight_4F_POT_0
     # ----- Shrine of the Dwarf -----
@@ -800,14 +800,14 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Tantegel] Barrel near right house": Info(704), #SEARCH_Ludatorm_Out_BARREL_1
     "[Tantegel] Pot on the right of the big house": Info(705), #SEARCH_Ludatorm_Out_POT_0
     "[Tantegel] Sack near right house": Info(706), #SEARCH_Ludatorm_Out_SACK_0
-    "[Tantegel] Hidden Ground on the left of the Equipment Shop": Info(707), #SEARCH_Ludatorm_Out_TREASURE_NORMAL_0
+    "[Tantegel] Chest on the left of the Equipment Shop": Info(707), #SEARCH_Ludatorm_Out_TREASURE_NORMAL_0
     "[Tantegel] Bookshelf 1 in the big house": Info(708), #SEARCH_Ludatorm_House1_2F_BOOKSHELF_0
     "[Tantegel] Bookshelf 2 in the big house": Info(709), #SEARCH_Ludatorm_House1_2F_BOOKSHELF_1
     "[Tantegel] Storage in right house": Info(710), #SEARCH_Ludatorm_House2_2F_STORAGE_0
     "[Tantegel] Pot 1 in Church": Info(711, rules.HAS_THIEF_KEY), #SEARCH_Ludatorm_Church_1F_POT_0
     "[Tantegel] Pot 2 in Church": Info(712, rules.HAS_THIEF_KEY), #SEARCH_Ludatorm_Church_2F_POT_0
     "[Tantegel] Barrel in Inn": Info(713), #SEARCH_Ludatorm_Inn_BARREL_0
-    "[Tantegel] Pot in Inn": Info(714), #SEARCH_Ludatorm_Inn_POT_0
+    "[Tantegel] Pot in Inn": Info(714, rules.HAS_THIEF_KEY), #SEARCH_Ludatorm_Inn_POT_0
     "[Tantegel] Sack in Inn": Info(715), #SEARCH_Ludatorm_Inn_SACK_0
     # ----- Tantegel Castle -----
     #"[Tantegel Castle] Chest 1 in treasure room": Info(716, rules.HAS_THIEF_KEY), #SEARCH_Ludatorm_Castle_1F_TREASURE_NORMAL_0 # no items here (not even empty, it's already opened)
@@ -848,19 +848,19 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Cantlin] Pot in top left corner": Info(750), #SEARCH_Mercado_Out_POT_2
     "[Cantlin] Storage in Inn": Info(751), #SEARCH_Mercado_Hotel_STORAGE_0
     "[Cantlin] Sack in central right house": Info(752), #SEARCH_Mercado_Shop01_1F_SACK_0
-    "[Cantlin] Bookshelf 1 in left house": Info(753), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_0
-    "[Cantlin] Bookshelf 2 in left house": Info(754), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_1
-    "[Cantlin] Bookshelf 3 in left house": Info(755), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_2
-    "[Cantlin] Bookshelf 4 in left house": Info(756), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_3
-    "[Cantlin] Bookshelf 5 in left house": Info(757), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_4
-    "[Cantlin] Storage in left house": Info(758), #SEARCH_Mercado_Shop02_2F_STORAGE_0
-    "[Cantlin] Drawer in left house": Info(759), #SEARCH_Mercado_Shop02_2F_DRAWER_0
+    "[Cantlin] Bookshelf 1 in left house": Info(753, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_0
+    "[Cantlin] Bookshelf 2 in left house": Info(754, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_1
+    "[Cantlin] Bookshelf 3 in left house": Info(755, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_2
+    "[Cantlin] Bookshelf 4 in left house": Info(756, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_3
+    "[Cantlin] Bookshelf 5 in left house": Info(757, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_BOOKSHELF_4
+    "[Cantlin] Storage in left house": Info(758, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_STORAGE_0
+    "[Cantlin] Drawer in left house": Info(759, rules.HAS_THIEF_KEY), #SEARCH_Mercado_Shop02_2F_DRAWER_0
     #"[Cantlin] Event": Info(760), #SEARCH_Mercado_Shop02_2F_EVENT_0 # no items here
     #"[Cantlin] Event": Info(761), #SEARCH_Mercado_Shop02_2F_EVENT_1 # no items here
     "[Cantlin] Pot 1 on the back left side of the Monster Arena": Info(762), #SEARCH_Mercado_BattleRoad_POT_0
     "[Cantlin] Pot 2 on the back left side of the Monster Arena": Info(763), #SEARCH_Mercado_BattleRoad_POT_1
     "[Cantlin] Barrel near stairs in Monster Arena": Info(764), #SEARCH_Mercado_BattleRoad_BARREL_0
-    "[Cantlin] On table in left house": Info(765), #Mercado_Shop02_2F_RotoSword_02_0
+    "[Cantlin] On table in left house": Info(765, rules.HAS_THIEF_KEY), #Mercado_Shop02_2F_RotoSword_02_0
     # ----- Shrine of the Spirit -----
     "[Shrine of the Spirit] Hidden Ground in the center of the room": Info(766), #SEARCH_SpiritShrine_2F_GROUND_0
     "[Shrine of the Spirit] Hidden Ground in the top right corner": Info(767), #SEARCH_SpiritShrine_2F_GROUND_1
@@ -880,7 +880,7 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Rimuldar] Drawer 1 in top left house": Info(780), #SEARCH_Rimuldar_House2_DRAWER_0
     "[Rimuldar] Drawer 2 in top left house": Info(781), #SEARCH_Rimuldar_House2_DRAWER_1
     "[Rimuldar] Pot in top left house": Info(782), #SEARCH_Rimuldar_House2_POT_0
-    "[Rimuldar] Storage in Inn": Info(783), #SEARCH_Rimuldar_Inn_STORAGE_0
+    "[Rimuldar] Storage in Inn": Info(783, rules.HAS_THIEF_KEY), #SEARCH_Rimuldar_Inn_STORAGE_0
     "[Rimuldar] Chest in Inn": Info(784, rules.HAS_THIEF_KEY), #SEARCH_Rimuldar_Inn_TREASURE_IMPORTANT_1
     # ----- Quagmire Cave -----
     "[Quagmire Cave] Hidden Ground at the end of the bottom dead end": Info(785), #SEARCH_SwampCave_1F_GROUND_0
@@ -1013,7 +1013,7 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Temple of Trials] Chest 1 near rightmost room in North-East Trial": Info(907), #SEARCH_GranDragon_Weapon2_TREASURE_NORMAL_0
     "[Temple of Trials] Chest 2 near rightmost room in North-East Trial": Info(908), #SEARCH_GranDragon_Weapon2_TREASURE_ENEMY_1
     "[Temple of Trials] Chest in leftmost room of North-East Trial": Info(909), #SEARCH_GranDragon_Weapon2_TREASURE_NORMAL_2
-    "[Temple of Trials] Chest near bottom left stairs in North-East Trial": Info(910), #SEARCH_GranDragon_Weapon2_TREASURE_NORMAL_3
+    "[Temple of Trials] Chest near bottom right stairs in North-East Trial": Info(910), #SEARCH_GranDragon_Weapon2_TREASURE_NORMAL_3
     "[Temple of Trials] Chest 1 in top right corner area of North-East Trial": Info(911), #SEARCH_GranDragon_Weapon2_TREASURE_ENEMY_4
     "[Temple of Trials] Chest 1 in rightmost room of North-East Trial": Info(912), #SEARCH_GranDragon_Weapon2_TREASURE_NORMAL_5
     "[Temple of Trials] Chest 2 in rightmost room of North-East Trial": Info(913), #SEARCH_GranDragon_Weapon2_TREASURE_ENEMY_6

@@ -1487,7 +1487,6 @@ local predefined_excluded_locations = {
   SEARCH_DragonQueen_1F_EVENT_0 = true,
   SEARCH_DragonQueen_Queen_room_EVENT_0 = true,
   SEARCH_WestPort_Out_EVENT_1 = true,
-  SEARCH_WestPort_House_DRAWER_0 = true,
   WestPort_House_SUB_0_SCENE_0010_010 = true,
   SEARCH_Ludatorm_Castle_1F_TREASURE_NORMAL_0 = true,
   SEARCH_Ludatorm_Castle_1F_TREASURE_NORMAL_1 = true,

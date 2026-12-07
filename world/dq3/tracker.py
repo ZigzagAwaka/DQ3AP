@@ -46,5 +46,297 @@ TRACKER_MAP: dict[str, Any] = {
     # Gets the current map id with this function to change maps automatically
     "map_page_index": map_page_index,
     # Define maps groups when changing maps manually
-    "map_page_groups": [('Main Overworld', ['main_overworld']), ('Aliahan', [('Aliahan', ['aliahan_aliahan']), ('Well', ['aliahan_well']), ('Aliahan Castle', [('2F', ['aliahan_aliahan_castle_2f']), ('1F', ['aliahan_aliahan_castle_1f']), ('B1', ['aliahan_aliahan_castle_b1'])])])],
+    "map_page_groups": [
+        ('Overworld Map', ['overworld_map']),
+        ('Aliahan Continent', [
+            ('Aliahan', [
+                ('Town', ['aliahan_continent_aliahan_town']),
+                ('Well', ['aliahan_continent_aliahan_well']),
+                ('Aliahan Castle', [
+                    ('2F', ['aliahan_continent_aliahan_aliahan_castle_2f']),
+                    ('1F', ['aliahan_continent_aliahan_aliahan_castle_1f']),
+                    ('B1', ['aliahan_continent_aliahan_aliahan_castle_b1'])])]),
+            ('Reeve', ['aliahan_continent_reeve']),
+            ('Shrine of the Plains', ['aliahan_continent_shrine_of_the_plains']),
+            ('Promontory Passage', ['aliahan_continent_promontory_passage']),
+            ("Dreamer's Tower", [
+                ('4F', ['aliahan_continent_dreamer_s_tower_4f']),
+                ('3F', ['aliahan_continent_dreamer_s_tower_3f']),
+                ('2F', ['aliahan_continent_dreamer_s_tower_2f']),
+                ('1F', ['aliahan_continent_dreamer_s_tower_1f']),
+                ('B1', ['aliahan_continent_dreamer_s_tower_b1'])]),
+            ('Little Shrine', ['aliahan_continent_little_shrine']),
+            ('Path of Promise', [
+                ('Exterior', ['aliahan_continent_path_of_promise_exterior']),
+                ('B1', ['aliahan_continent_path_of_promise_b1']),
+                ('B2', ['aliahan_continent_path_of_promise_b2']),
+                ('B3 (Hole)', ['aliahan_continent_path_of_promise_b3_hole']),
+                ('B3 (Exit)', ['aliahan_continent_path_of_promise_b3_exit'])])]),
+        ('Northwest Region', [
+            ('Shrine of Promise', [
+                ('Exterior', ['northwest_region_shrine_of_promise_exterior']),
+                ('B1', ['northwest_region_shrine_of_promise_b1'])]),
+            ('Romaria', [
+                ('Town', ['northwest_region_romaria_town']),
+                ('Monster Arena', ['northwest_region_romaria_monster_arena']),
+                ('Romaria Castle', [
+                    ('West Tower', ['northwest_region_romaria_romaria_castle_west_tower']),
+                    ('East Tower', ['northwest_region_romaria_romaria_castle_east_tower']),
+                    ('2F', ['northwest_region_romaria_romaria_castle_2f']),
+                    ('1F', ['northwest_region_romaria_romaria_castle_1f']),
+                    ('B1', ['northwest_region_romaria_romaria_castle_b1'])])]),
+            ('Romarian Road', ['northwest_region_romarian_road']),
+            ('Romarian Outpost', [
+                ('Exterior', ['northwest_region_romarian_outpost_exterior']),
+                ('Passage', ['northwest_region_romarian_outpost_passage'])]),
+            ('Khoryv', ['northwest_region_khoryv']),
+            ('Norvik', ['northwest_region_norvik']),
+            ('Faerie Village', [
+                ('Village', ['northwest_region_faerie_village_village']),
+                ('Faerie Queen House', ['northwest_region_faerie_village_faerie_queen_house'])]),
+            ('Underground Lake', [
+                ('B1', ['northwest_region_underground_lake_b1']),
+                ('B2', ['northwest_region_underground_lake_b2']),
+                ('B2 (Loop)', ['northwest_region_underground_lake_b2_loop']),
+                ('B3', ['northwest_region_underground_lake_b3']),
+                ('B4', ['northwest_region_underground_lake_b4'])]),
+            ('Skyfell Tower', [
+                ('6F', ['northwest_region_skyfell_tower_6f']),
+                ('5F', ['northwest_region_skyfell_tower_5f']),
+                ('4F', ['northwest_region_skyfell_tower_4f']),
+                ('3F', ['northwest_region_skyfell_tower_3f']),
+                ('2F', ['northwest_region_skyfell_tower_2f']),
+                ('1F', ['northwest_region_skyfell_tower_1f'])]),
+            ('Edina Castle', [
+                ('2F', ['northwest_region_edina_castle_2f']),
+                ('1F', ['northwest_region_edina_castle_1f']),
+                ('Surroundings', ['northwest_region_edina_castle_surroundings']),
+                ('B1', ['northwest_region_edina_castle_b1']),
+                ('B1 (Secret Room)', ['northwest_region_edina_castle_b1_secret_room'])])]),
+        ('Great Desert Region', [
+            ("Nordy's Grotto", ['great_desert_region_nordy_s_grotto']),
+            ('Asham', ['great_desert_region_asham']),
+            ('Desert Shrine', ['great_desert_region_desert_shrine']),
+            ('Ibis', [
+                ('Town', ['great_desert_region_ibis_town']),
+                ('Monster Arena', ['great_desert_region_ibis_monster_arena']),
+                ('Palace of Ibis', [
+                    ('3F', ['great_desert_region_ibis_palace_of_ibis_3f']),
+                    ('2F', ['great_desert_region_ibis_palace_of_ibis_2f']),
+                    ('1F', ['great_desert_region_ibis_palace_of_ibis_1f']),
+                    ('Surroundings', ['great_desert_region_ibis_palace_of_ibis_surroundings']),
+                    ('Secret Passage', ['great_desert_region_ibis_palace_of_ibis_secret_passage']),
+                    ('B1', ['great_desert_region_ibis_palace_of_ibis_b1']),
+                    ('B2', ['great_desert_region_ibis_palace_of_ibis_b2'])])]),
+            ('Pyramid', [
+                ('5F', ['great_desert_region_pyramid_5f']),
+                ('4F', ['great_desert_region_pyramid_4f']),
+                ('3F', ['great_desert_region_pyramid_3f']),
+                ('2F', ['great_desert_region_pyramid_2f']),
+                ('1F', ['great_desert_region_pyramid_1f']),
+                ('Surroundings', ['great_desert_region_pyramid_surroundings']),
+                ('B1', ['great_desert_region_pyramid_b1']),
+                ('B2', ['great_desert_region_pyramid_b2'])])]),
+        ('Portoga Region', [
+            ('Portoga', [
+                ('Town', ['portoga_region_portoga_town']),
+                ('Portoga Castle', ['portoga_region_portoga_portoga_castle'])]),
+            ('Portoga Lighthouse', [
+                ('4F', ['portoga_region_portoga_lighthouse_4f']),
+                ('3F', ['portoga_region_portoga_lighthouse_3f']),
+                ('2F', ['portoga_region_portoga_lighthouse_2f']),
+                ('1F', ['portoga_region_portoga_lighthouse_1f'])])]),
+        ('Central Region', [
+            ("Olivia's Promontary", ['central_region_olivia_s_promontary']),
+            ('Baharata', ['central_region_baharata']),
+            ("Kidnapper's Cave", [
+                ('B1', ['central_region_kidnapper_s_cave_b1']),
+                ('B2', ['central_region_kidnapper_s_cave_b2'])]),
+            ('Alltrades Abbey', [
+                ('1F', ['central_region_alltrades_abbey_1f']),
+                ('Surroundings', ['central_region_alltrades_abbey_surroundings']),
+                ('B1', ['central_region_alltrades_abbey_b1'])]),
+            ("Wayfarer's Inn", ['central_region_wayfarer_s_inn']),
+            ('Mur', ['central_region_mur']),
+            ('Tower of Transcendence', [
+                ('5F', ['central_region_tower_of_transcendence_5f']),
+                ('4F', ['central_region_tower_of_transcendence_4f']),
+                ('3F', ['central_region_tower_of_transcendence_3f']),
+                ('2F', ['central_region_tower_of_transcendence_2f']),
+                ('1F', ['central_region_tower_of_transcendence_1f'])]),
+            ('Shrine of the Dwarf', ['central_region_shrine_of_the_dwarf']),
+            ('Jipang', [
+                ('Town', ['central_region_jipang_town']),
+                ("Pimiko's Palace", ['central_region_jipang_pimiko_s_palace']),
+                ('Well', [
+                    ('Well', ['central_region_jipang_well_well']),
+                    ('Monster Arena', ['central_region_jipang_well_monster_arena'])])]),
+            ("Orochi's Lair", [
+                ('B1', ['central_region_orochi_s_lair_b1']),
+                ('B2', ['central_region_orochi_s_lair_b2'])]),
+            ('Castle of the Dragon Queen', [
+                ('Throne Room', ['central_region_castle_of_the_dragon_queen_throne_room']),
+                ('Interior', ['central_region_castle_of_the_dragon_queen_interior']),
+                ('Surroundings', ['central_region_castle_of_the_dragon_queen_surroundings']),
+                ('???', [
+                    ('Starting Area', ['central_region_castle_of_the_dragon_queen_starting_area']),
+                    ('1st Area (Maw of the Necrogond Cave 1)', ['central_region_castle_of_the_dragon_queen_1st_area_maw_of_the_necrogond_cave_1']),
+                    ('2nd Area (Maw of the Necrogond Cave 2)', ['central_region_castle_of_the_dragon_queen_2nd_area_maw_of_the_necrogond_cave_2']),
+                    ("3rd Area (Orochi's Lair)", ['central_region_castle_of_the_dragon_queen_3rd_area_orochi_s_lair']),
+                    ('4th Area (Pyramid)', ['central_region_castle_of_the_dragon_queen_4th_area_pyramid']),
+                    ('Church Area (Tantegel Castle)', ['central_region_castle_of_the_dragon_queen_church_area_tantegel_castle']),
+                    ('5th Area (Underground Lake)', ['central_region_castle_of_the_dragon_queen_5th_area_underground_lake']),
+                    ('6th Area (Maw of the Necrogond Bridge)', ['central_region_castle_of_the_dragon_queen_6th_area_maw_of_the_necrogond_bridge']),
+                    ('7th Area (Manoza Castle)', ['central_region_castle_of_the_dragon_queen_7th_area_manoza_castle']),
+                    ('8th Area (Monster Arena)', ['central_region_castle_of_the_dragon_queen_8th_area_monster_arena']),
+                    ('Final Area (Portoga Lighthouse)', ['central_region_castle_of_the_dragon_queen_final_area_portoga_lighthouse']),
+                    ('Cloudsgate Citadel', [
+                        ('Throne Room', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_throne_room']),
+                        ('Lower Room', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_lower_room']),
+                        ('Citadel Tower', [
+                            ('6F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_6f']),
+                            ('5F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_5f']),
+                            ('4F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_4f']),
+                            ('3F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_3f']),
+                            ('2F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_2f']),
+                            ('1F', ['central_region_castle_of_the_dragon_queen_cloudsgate_citadel_citadel_tower_1f'])])])])])]),
+        ('Eastern Continent', [
+            ('Teleportal Shrine', ['eastern_continent_teleportal_shrine']),
+            ('Persistence', ['eastern_continent_persistence']),
+            ('Spirit Spring', ['eastern_continent_spirit_spring']),
+            ("Fifer's Spire", [
+                ('5F', ['eastern_continent_fifer_s_spire_5f']),
+                ('4F', ['eastern_continent_fifer_s_spire_4f']),
+                ('3F', ['eastern_continent_fifer_s_spire_3f']),
+                ('2F', ['eastern_continent_fifer_s_spire_2f']),
+                ('1F', ['eastern_continent_fifer_s_spire_1f']),
+                ('Entrance', ['eastern_continent_fifer_s_spire_entrance'])]),
+            ("Pirates' Den", [
+                ('1F', ['eastern_continent_pirates_den_1f']),
+                ('B1', ['eastern_continent_pirates_den_b1']),
+                ('Surroundings', ['eastern_continent_pirates_den_surroundings']),
+                ('Secret Room', ['eastern_continent_pirates_den_secret_room'])]),
+            ('Merchantburg', ['eastern_continent_merchantburg'])]),
+        ('Southern Mountains Region', [
+            ("Wayfarer's Shrine", ['southern_mountains_region_wayfarer_s_shrine']),
+            ('Theddon', ['southern_mountains_region_theddon']),
+            ('Mt. Necrogond', ['southern_mountains_region_mt_necrogond']),
+            ('Maw of the Necrogond', [
+                ('Exit', ['southern_mountains_region_maw_of_the_necrogond_exit']),
+                ('L4', ['southern_mountains_region_maw_of_the_necrogond_l4']),
+                ('L3', ['southern_mountains_region_maw_of_the_necrogond_l3']),
+                ('L2 (Hole)', ['southern_mountains_region_maw_of_the_necrogond_l2_hole']),
+                ('L2 (Loop)', ['southern_mountains_region_maw_of_the_necrogond_l2_loop']),
+                ('L2', ['southern_mountains_region_maw_of_the_necrogond_l2']),
+                ('L1', ['southern_mountains_region_maw_of_the_necrogond_l1']),
+                ('Entrance', ['southern_mountains_region_maw_of_the_necrogond_entrance'])]),
+            ('Necrogond Shrine', [
+                ('Interior', ['southern_mountains_region_necrogond_shrine_interior']),
+                ('Exterior', ['southern_mountains_region_necrogond_shrine_exterior'])]),
+            ('Pit of Giaga', ['southern_mountains_region_pit_of_giaga']),
+            ("Baramos' Lair", [
+                ("Baramos' Den", ['southern_mountains_region_baramos_lair_baramos_den']),
+                ('1F (Throne Room)', ['southern_mountains_region_baramos_lair_1f_throne_room']),
+                ('1F (South-East Tower)', ['southern_mountains_region_baramos_lair_1f_south_east_tower']),
+                ('1F (Central Tower)', ['southern_mountains_region_baramos_lair_1f_central_tower']),
+                ('1F (East Tower)', ['southern_mountains_region_baramos_lair_1f_east_tower']),
+                ('Entrance', ['southern_mountains_region_baramos_lair_entrance']),
+                ('Surroundings', ['southern_mountains_region_baramos_lair_surroundings']),
+                ('B1 (Passageway, jail)', ['southern_mountains_region_baramos_lair_b1_passageway_jail']),
+                ('B1 (Passageway, path)', ['southern_mountains_region_baramos_lair_b1_passageway_path']),
+                ('B1 (Passageway, underground)', ['southern_mountains_region_baramos_lair_b1_passageway_underground'])])]),
+        ('Manoza Region', [
+            ("Wayfarer's Chapel", ['manoza_region_wayfarer_s_chapel']),
+            ('Manoza', [
+                ('Town', ['manoza_region_manoza_town']),
+                ('Monster Arena', ['manoza_region_manoza_monster_arena']),
+                ('Manoza Castle', [
+                    ('2F (Bedroom)', ['manoza_region_manoza_manoza_castle_2f_bedroom']),
+                    ('East Tower', ['manoza_region_manoza_manoza_castle_east_tower']),
+                    ('1F', ['manoza_region_manoza_manoza_castle_1f']),
+                    ('B1', ['manoza_region_manoza_manoza_castle_b1']),
+                    ('B2', ['manoza_region_manoza_manoza_castle_b2'])])]),
+            ('Manoza Cave', [
+                ('B1', ['manoza_region_manoza_cave_b1']),
+                ('B2', ['manoza_region_manoza_cave_b2']),
+                ('B3', ['manoza_region_manoza_cave_b3']),
+                ('B4', ['manoza_region_manoza_cave_b4'])])]),
+        ('Ocean Areas', [
+            ('Shrine of the Everbird', ['ocean_areas_shrine_of_the_everbird']),
+            ('Grimland', [
+                ('Hermitage', ['ocean_areas_grimland_hermitage']),
+                ('Exterior', ['ocean_areas_grimland_exterior'])]),
+            ('Lozamii', ['ocean_areas_lozamii']),
+            ('Lanson', [
+                ('Town', ['ocean_areas_lanson_town']),
+                ("Gaia's Navel", [
+                    ('B1', ['ocean_areas_lanson_gaia_s_navel_b1']),
+                    ('B2', ['ocean_areas_lanson_gaia_s_navel_b2']),
+                    ('B3', ['ocean_areas_lanson_gaia_s_navel_b3']),
+                    ('B4', ['ocean_areas_lanson_gaia_s_navel_b4'])])]),
+            ('Shallows Shrine', ['ocean_areas_shallows_shrine']),
+            ('Ghost Ship', [
+                ('Deck', ['ocean_areas_ghost_ship_deck']),
+                ('B1', ['ocean_areas_ghost_ship_b1'])]),
+            ('Shrine of Shackles', ['ocean_areas_shrine_of_shackles']),
+            ('Temple of Trials', [
+                ('Entrance', ['ocean_areas_temple_of_trials_entrance']),
+                ('West Trial', ['ocean_areas_temple_of_trials_west_trial']),
+                ('South Trial', ['ocean_areas_temple_of_trials_south_trial']),
+                ('East Trial', ['ocean_areas_temple_of_trials_east_trial']),
+                ('North-West Trial', ['ocean_areas_temple_of_trials_north_west_trial']),
+                ('North-East Trial', ['ocean_areas_temple_of_trials_north_east_trial']),
+                ('Grand Dragon Room', ['ocean_areas_temple_of_trials_grand_dragon_room'])])]),
+        ('Alefgard Map', ['alefgard_map']),
+        ('Alefgard Areas', [
+            ('West Tantegel Harbour', ['alefgard_areas_west_tantegel_harbour']),
+            ('Tantegel', [
+                ('Town', ['alefgard_areas_tantegel_town']),
+                ('Tantegel Castle', [
+                    ('2F (Tower)', ['alefgard_areas_tantegel_tantegel_castle_2f_tower']),
+                    ('2F (Bedrooms)', ['alefgard_areas_tantegel_tantegel_castle_2f_bedrooms']),
+                    ('2F (Throne)', ['alefgard_areas_tantegel_tantegel_castle_2f_throne']),
+                    ('1F', ['alefgard_areas_tantegel_tantegel_castle_1f']),
+                    ('Gardens', ['alefgard_areas_tantegel_tantegel_castle_gardens']),
+                    ('B1', ['alefgard_areas_tantegel_tantegel_castle_b1'])])]),
+            ("Galen's House", [
+                ('Interior', ['alefgard_areas_galen_s_house_interior']),
+                ('Exterior', ['alefgard_areas_galen_s_house_exterior']),
+                ('Basement', ['alefgard_areas_galen_s_house_basement'])]),
+            ('Talontear Tunnel', [
+                ('B1', ['alefgard_areas_talontear_tunnel_b1']),
+                ('B2', ['alefgard_areas_talontear_tunnel_b2']),
+                ('B3', ['alefgard_areas_talontear_tunnel_b3'])]),
+            ('Tower of Rubiss', [
+                ('5F (Central)', ['alefgard_areas_tower_of_rubiss_5f_central']),
+                ('5F', ['alefgard_areas_tower_of_rubiss_5f']),
+                ('4F (Central)', ['alefgard_areas_tower_of_rubiss_4f_central']),
+                ('4F', ['alefgard_areas_tower_of_rubiss_4f']),
+                ('3F', ['alefgard_areas_tower_of_rubiss_3f']),
+                ('2F', ['alefgard_areas_tower_of_rubiss_2f']),
+                ('1F (Top)', ['alefgard_areas_tower_of_rubiss_1f_top']),
+                ('1F', ['alefgard_areas_tower_of_rubiss_1f'])]),
+            ('Kol', ['alefgard_areas_kol']),
+            ('Quagmire Cave', ['alefgard_areas_quagmire_cave']),
+            ('Craggy Cave', [
+                ('B1', ['alefgard_areas_craggy_cave_b1']),
+                ('B2', ['alefgard_areas_craggy_cave_b2']),
+                ('B2 (Underground)', ['alefgard_areas_craggy_cave_b2_underground'])]),
+            ('Damdara', ['alefgard_areas_damdara']),
+            ('Sanctum', ['alefgard_areas_sanctum']),
+            ('Cantlin', [
+                ('Town', ['alefgard_areas_cantlin_town']),
+                ('Monster Arena', ['alefgard_areas_cantlin_monster_arena'])]),
+            ('Shrine of the Spirit', [
+                ('2F', ['alefgard_areas_shrine_of_the_spirit_2f']),
+                ('1F', ['alefgard_areas_shrine_of_the_spirit_1f'])]),
+            ('Rimuldar', ['alefgard_areas_rimuldar']),
+            ("Zoma's Citadel", [
+                ('1F', ['alefgard_areas_zoma_s_citadel_1f']),
+                ('B1', ['alefgard_areas_zoma_s_citadel_b1']),
+                ('B2', ['alefgard_areas_zoma_s_citadel_b2']),
+                ('B3 (Hole)', ['alefgard_areas_zoma_s_citadel_b3_hole']),
+                ('B3', ['alefgard_areas_zoma_s_citadel_b3']),
+                ('B4', ['alefgard_areas_zoma_s_citadel_b4']),
+                ('Altar of Sacrifice', ['alefgard_areas_zoma_s_citadel_altar_of_sacrifice'])])])],
 }
