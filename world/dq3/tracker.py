@@ -4,32 +4,115 @@ from typing import Any
 import re
 
 
-# String(ingame) to int(tracker) maps mapping
-map_mapping: dict[str, int] = {
-    "MAPLIST_FIELD1": 0,
-    "MAPLIST_C01R0107": 4,
+# Gets the map from the area prefix 'C', for big towns and castles
+def get_map_castle(area_id, map_type, map_id, map_section):
+    if area_id == "01": # Aliahan
+        if map_type == "R":
+            if map_id == "01": # Aliahan Castle
+                if map_section == "02":
+                    return 3
+                if map_section in ("03", "04"):
+                    return 5
+                return 4
+            if map_id in ("07", "08"): # Well
+                return 2
+        return 1
+    if area_id == "02": # Romaria
+        if map_type == "R":
+            if map_id == "01": # Romaria Castle
+                if map_section == "02":
+                    return 26
+                if map_section in ("03", "05"):
+                    return 25
+                if map_section in ("04", "06"):
+                    return 24
+                if map_section == "07":
+                    return 28
+                return 27
+            if map_id == "05": # Monster Arena
+                return 23
+        return 22
+    if area_id == "03": # Ibis
+        if map_type == "R":
+            if map_id == "01": # Palace of Ibis
+                if map_section in ("02", "07"):
+                    return 58
+                if map_section == "03":
+                    return 57
+                if map_section == "04":
+                    return 62
+                if map_section == "05":
+                    return 63
+                if map_section == "06":
+                    return 60
+                if map_section == "08":
+                    return 61
+                return 59
+            if map_id == "04": # Monster Arena
+                return 56
+        return 55
+    if area_id == "04": # Portoga
+        if map_type == "R":
+            if map_id == "01": # Portoga Castle
+                return 73
+        return 72
+    #MAPLIST_C05F0101
+    return 0
+
+# Gets the map from the area prefix 'T', for medium and small towns
+def get_map_town(area_id, map_type, map_id, map_section):
+    return 0
+
+# Gets the map from the area prefix 'H', for normal areas without enemies
+def get_map_common(area_id, map_type, map_id, map_section):
+    return 0
+
+# Gets the map from the area prefix 'D', for areas with enemies
+def get_map_dungeon(area_id, map_type, map_id, map_section):
+    return 0
+
+# Gets the map from the area prefix 'S', for special areas (dreams)
+def get_map_special(area_id, map_type, map_id, map_section):
+    return 0
+
+# Gets the map from the area prefix 'Y', for secret spots in the overworld
+def get_map_secret(area_id, map_type, map_id, map_section):
+    return 0
+
+
+# Selects the correct get_map function based on the given area type
+map_mapping: dict[str, function] = {
+    "C": get_map_castle,
+    "T": get_map_town,
+    "H": get_map_common,
+    "D": get_map_dungeon,
+    "S": get_map_special,
+    "Y": get_map_secret,
 }
 
 
 # Extracts the map id from the given data
-# Gets in order: area type, area number, map type, map number, map section
+# Gets in order: area type, area id, map type, map id, map section
 def extract_id(data: Any) -> tuple[str, str, str, str, str] | None:
     map_id = data[8:] if len(data) > 8 else ""
     match = re.match(r"([A-Z])(\d{2})([A-Z])(\d{2})(\d{2})", map_id)
     return match.groups() if match else None
 
 
-# Uses map_mapping to convert the map id
+# Converts the given data map id into the map index used by trackers
 def map_page_index(data: Any) -> int:
-    # map_id = map_mapping.get(data, -1)
-    # if map_id == -1:
-    #     if latest_map != -1:
-    #         map_id = latest_map
-    #     else:
-    #         map_id = 0
-    # latest_map = map_id
-    # return map_id
-    return 0
+    if data == "MAPLIST_FIELD1":
+        return 0
+    if data == "MAPLIST_FIELD2":
+        return 0 # todo
+    extracted_map = extract_id(data)
+    if extracted_map is None:
+        return 0
+    area_type, area_id, map_type, map_id, map_section = extracted_map
+    get_map_function = map_mapping.get(area_type)
+    if get_map_function is None:
+        return 0
+    return get_map_function(area_id, map_type, map_id, map_section)
 
 
 # Defines the configurable options for the tracker_world field

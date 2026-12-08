@@ -255,7 +255,7 @@ class ShuffleMimicTraps(DefaultOnToggle):
     """
     display_name = "Shuffle Mimic Traps"
 
-class ShufflePandoraBoxTraps(DefaultOnToggle):
+class ShufflePandoraBoxTraps(Toggle):
     """
     Enable this option to shuffle 10 Pandora's Box Traps in the item pool (you should probably disable traps if you plan on playing with the Dracky Quest ingame difficulty).
     If disabled, it will replace those with random filler items.
