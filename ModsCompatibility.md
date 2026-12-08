@@ -11,7 +11,6 @@ This means that mods that modifies or add new items and those that add new conte
 Here is a small list of some mods that you can install to have a better experience playing DQ3AP. These mods have all been tested and confirmed working with DQ3AP.
 
 - [Better Monster Rewards](https://www.nexusmods.com/dragonquest3remake/mods/17): to increase EXP and gold received from defeating monsters, making characters progression faster
-- [Perfect Seeds](https://www.nexusmods.com/dragonquest3remake/mods/16): to gain more stats when using seeds items, also making characters progression faster
 - [Rebalanced Encounter Rate](https://www.nexusmods.com/dragonquest3remake/mods/5): to reduce the rate of many of the game's random battles, allowing you to focus more on getting checks
 - [Faster Overworld Traversal](https://www.nexusmods.com/dragonquest3remake/mods/14): to increase the movement speed of the player, the ship and Ramia
 - [Faster Hold Button](https://www.nexusmods.com/dragonquest3remake/mods/15): to reduce the time you need to hold the speedup button, allowing to speedup/skip scenes faster
