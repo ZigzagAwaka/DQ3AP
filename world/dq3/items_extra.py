@@ -139,6 +139,9 @@ EXTRA_ITEMS: dict[str, Info] = {
     "782 Gold": Info(522, type=Type.SHINY), #GOLD_782
     "657 Gold": Info(525, type=Type.SHINY), #GOLD_657
     "426 Gold": Info(527, type=Type.SHINY), #GOLD_426
+    "x3 Chain Mails": Info(566, type=Type.SHINY), #MULTIPLE_3_ITEM_EQUIP_ARMOR_CHAIN_MAIL
+    "x2 Iron Lances": Info(567, type=Type.SHINY), #MULTIPLE_2_ITEM_EQUIP_WEAPON_IRON_LANCE
+    "x3 Turbans": Info(568, type=Type.SHINY), #MULTIPLE_3_ITEM_EQUIP_HELMET_TURBAN
     # ARENA EXCLUSIVE ITEMS GENERATED FROM THE FILLER LIST
     "x3 Strong Medicine": Info(538, type=Type.ARENA), #MULTIPLE_3_ITEM_USE_ITEM_STRONG_MEDICINE
     "x3 Magic Waters": Info(539, type=Type.ARENA), #MULTIPLE_3_ITEM_USE_ITEM_MAGIC_WATER

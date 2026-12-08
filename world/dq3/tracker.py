@@ -56,19 +56,248 @@ def get_map_castle(area_id, map_type, map_id, map_section):
             if map_id == "01": # Portoga Castle
                 return 73
         return 72
-    #MAPLIST_C05F0101
+    if area_id == "05": # Alltrades Abbey
+        if map_type == "R":
+            if map_id == "01":
+                return 82
+            if map_id == "02":
+                return 84
+        return 83
+    if area_id == "06": # Jipang
+        if map_type == "R":
+            if map_id == "01": # Pimiko's Palace
+                return 94
+            if map_id == "06": # Well
+                return 95
+            if map_id == "07": # Monster Arena
+                return 96
+        return 93
+    if area_id == "07": # Edina Castle
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 47
+                if map_section == "03":
+                    return 50
+                if map_section == "04":
+                    return 51
+                return 48
+        return 49
+    if area_id == "08": # Manoza
+        if map_type == "R":
+            if map_id == "01": # Manoza Castle
+                if map_section == "02":
+                    return 163
+                if map_section == "03":
+                    return 162
+                if map_section == "04":
+                    return 165
+                if map_section in ("05", "06", "07"):
+                    return 166
+                return 164
+            if map_id == "07": # Monster Arena
+                return 161
+        return 160
+    if area_id == "09": # Castle of the Dragon Queen
+        if map_type == "R":
+            if map_id == "01":
+                if map_section in ("04", "05"):
+                    return 99
+                return 100
+        return 101
+    if area_id == "10": # Tantegel
+        if map_type == "F":
+            if map_id == "02": # Tantegel Castle
+                return 197
+        if map_type == "R":
+            if map_id == "01": # Tantegel Castle (a lot of R## are also the Castle for some reasons)
+                if map_section == "02":
+                    return 194
+                return 196
+            if map_id == "02":
+                return 195
+            if map_id == "03":
+                return 198
+            if map_id == "04":
+                return 199
+        return 193
+    if area_id == "11": # Cantlin
+        if map_type == "R":
+            if map_id == "04": # Monster Arena
+                return 222
+        return 221
+    if area_id == "12": # Cloudsgate Citadel
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 114
+        return 113
     return 0
 
 # Gets the map from the area prefix 'T', for medium and small towns
 def get_map_town(area_id, map_type, map_id, map_section):
+    if area_id == "01": # Reeve
+        return 6
+    if area_id == "02": # Khoryv
+        return 32
+    if area_id == "03": # Norvik
+        return 33
+    if area_id == "04": # Asham
+        return 53
+    if area_id == "05": # Baharata
+        return 79
+    if area_id == "06": # Lanson
+        return 175
+    if area_id == "07": # Persistence
+        return 122
+    if area_id == "08": # Damdara
+        return 219
+    if area_id == "09": # Kol
+        return 214
+    if area_id == "10": # Rimuldar
+        return 225
+    if area_id == "11": # Faerie Village
+        if map_type == "R":
+            if map_id == "01":
+                return 35
+        return 34
+    if area_id == "12": # Mur
+        return 86
+    if area_id == "13": # Theddon
+        return 136
+    if area_id == "14": # Lozamii
+        return 174
+    if area_id == "15": # Merchantburg
+        return 134
+    if area_id == "16": # Pirates' Den
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 131
+                return 130
+            if map_id == "02":
+                return 133
+        return 132
     return 0
 
 # Gets the map from the area prefix 'H', for normal areas without enemies
 def get_map_common(area_id, map_type, map_id, map_section):
+    if area_id == "01": # Little Shrine
+        return 14
+    if area_id == "02": # Shrine of the Plains
+        return 7
+    if area_id == "03": # Shrine of Promise
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 21
+        return 20
+    if area_id == "04": # Romarian Outpost
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "03":
+                    return 31
+        return 30
+    if area_id == "05": # Portoga Lighthouse
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 76
+                if map_section == "03":
+                    return 75
+                if map_section == "04":
+                    return 74
+        return 77
+    if area_id == "06": # Desert Shrine
+        return 54
+    if area_id == "07": # Nordy's Grotto
+        return 52
+    if area_id == "08": # Wayfarer's Shrine
+        return 135
+    if area_id == "09": # Wayfarer's Inn
+        return 85
+    if area_id == "10": # Wayfarer's Chapel
+        return 159
+    if area_id == "11": # Teleportal Shrine
+        return 121
+    if area_id == "12": # Shallows Shrine
+        return 180
+    if area_id == "13": # Shrine of the Dwarf
+        return 92
+    if area_id == "14": # Olivia's Promontary
+        return 78
+    if area_id == "15": # Shrine of Shackles
+        return 183
+    if area_id == "16": # Shrine of the Everbird
+        return 171
+    if area_id == "17": # Grimland
+        if map_type == "R":
+            if map_id == "01":
+                return 172
+        return 173
+    if area_id == "18": # Necrogond Shrine
+        if map_type == "R":
+            if map_id == "01":
+                return 146
+        return 147
+    if area_id == "19": # Spirit Spring
+        return 123
+    if area_id == "20": # Pit of Giaga
+        return 148
+    if area_id == "21": # West Tantegel Harbour
+        return 192
+    if area_id == "22": # Galen's House
+        if map_type == "R":
+            if map_id == "01":
+                return 200
+            if map_id == "02":
+                return 202
+        return 201
+    if area_id == "23": # Quagmire Cave
+        return 215
+    if area_id == "24": # Shrine of the Spirit
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 223
+        return 224
+    if area_id == "25": # Sanctum
+        return 220
+    if area_id == "26": # Mt. Necrogond
+        return 137
+    if area_id == "27": # Romarian Road
+        return 29
+    if area_id == "28": # Promontory Passage (first area)
+        return 8
     return 0
 
-# Gets the map from the area prefix 'D', for areas with enemies
+# Gets the map from the area prefix 'D', for dungeons/areas with enemies
 def get_map_dungeon(area_id, map_type, map_id, map_section):
+    if area_id == "01": # Promontory Passage
+        return 8
+    if area_id == "02": # Dreamer's Tower
+        if map_type == "R":
+            if map_id == "02":
+                return 11
+            if map_id == "03":
+                return 10
+            if map_id == "04":
+                return 9
+            if map_id == "05":
+                if map_section == "01":
+                    return 13
+        return 12
+    if area_id == "03": # Path of Promise
+        if map_type == "R":
+            if map_id == "02":
+                return 16
+            if map_id == "03":
+                return 17
+            if map_id == "04":
+                if map_section == "02":
+                    return 18
+                return 19
+        return 15
     return 0
 
 # Gets the map from the area prefix 'S', for special areas (dreams)
@@ -104,7 +333,7 @@ def map_page_index(data: Any) -> int:
     if data == "MAPLIST_FIELD1":
         return 0
     if data == "MAPLIST_FIELD2":
-        return 0 # todo
+        return 191
     extracted_map = extract_id(data)
     if extracted_map is None:
         return 0

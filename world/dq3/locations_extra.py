@@ -884,6 +884,14 @@ EXTRA_LOCATIONS: dict[str, Info] = {
     "[Alefgard Overworld] Shiny Spot near the north coast and the mountain north-west of Rimuldar: Item 1": Info(1969, type=Type.SHINY), #SHINE_SEARCH_FG248_1
     "[Alefgard Overworld] Shiny Spot near the north coast and the mountain north-west of Rimuldar: Item 2": Info(1970, type=Type.SHINY_MAX), #SHINE_SEARCH_FG248_2
     "[Alefgard Overworld] Shiny Spot near the north coast and the mountain north-west of Rimuldar: Item 3": Info(1971, type=Type.SHINY_MAX), #SHINE_SEARCH_FG248_3
+    "[Alefgard Overworld] Shiny Spot in the ocean east of Rimuldar: Item 1": Info(2527, rules.HAS_SHIP, type=Type.SHINY), #SHINE_SEARCH_FS072_1
+    "[Alefgard Overworld] Shiny Spot in the ocean east of Rimuldar: Item 2": Info(2528, rules.HAS_SHIP, type=Type.SHINY_MAX), #SHINE_SEARCH_FS072_2
+    "[Alefgard Overworld] Shiny Spot in the ocean east of Rimuldar: Item 3": Info(2529, rules.HAS_SHIP, type=Type.SHINY_MAX), #SHINE_SEARCH_FS072_3
+    "[Alefgard Overworld] Shiny Spot 1 in the ocean north-east of Quagmire Cave: Item 1": Info(2530, rules.HAS_SHIP, type=Type.SHINY), #SHINE_SEARCH_FS073_1
+    "[Alefgard Overworld] Shiny Spot 1 in the ocean north-east of Quagmire Cave: Item 2": Info(2531, rules.HAS_SHIP, type=Type.SHINY_MAX), #SHINE_SEARCH_FS073_2
+    "[Alefgard Overworld] Shiny Spot 2 in the ocean north-east of Quagmire Cave: Item 1": Info(2532, rules.HAS_SHIP, type=Type.SHINY), #SHINE_SEARCH_FS074_1
+    "[Alefgard Overworld] Shiny Spot 2 in the ocean north-east of Quagmire Cave: Item 2": Info(2533, rules.HAS_SHIP, type=Type.SHINY_MAX), #SHINE_SEARCH_FS074_2
+    "[Alefgard Overworld] Shiny Spot 2 in the ocean north-east of Quagmire Cave: Item 3": Info(2534, rules.HAS_SHIP, type=Type.SHINY_MAX), #SHINE_SEARCH_FS074_3
     # ----- Other areas and extra locations -----
     "[???] Shiny Spot on the right of the starting area: Item 1": Info(1972, type=Type.SHINY), #SHINE_SEARCH_FG265_1
     "[???] Shiny Spot on the right of the starting area: Item 2": Info(1973, type=Type.SHINY_MAX), #SHINE_SEARCH_FG265_2

@@ -207,7 +207,7 @@ ALL_ITEMS: dict[str, Info] = {
     "Iron Axe": Info(160, quantity=4), #ITEM_EQUIP_WEAPON_IRON_AXE
     "Battle Fork": Info(172, quantity=2, extra_quantity=2), #ITEM_EQUIP_WEAPON_BATTLE_FORK
     "Somatic Staff": Info(174, extra_quantity=3, arena_quantity=1), #ITEM_EQUIP_WEAPON_SOMATIC_STAFF
-    "Battle-Axe": Info(175, quantity=2, extra_quantity=1), #ITEM_EQUIP_WEAPON_BATTLEAXE
+    "Battle-Axe": Info(175, quantity=2, extra_quantity=2), #ITEM_EQUIP_WEAPON_BATTLEAXE
     "Beast Claws": Info(176, ItemClassification.useful), #ITEM_EQUIP_WEAPON_BEAST_CLAWS
     "Divine Dagger": Info(185, quantity=5), #ITEM_EQUIP_WEAPON_DIVINE_DAGGER
     "Lightning Staff": Info(193, quantity=2), #ITEM_EQUIP_WEAPON_LIGHTNING_STAFF
@@ -266,7 +266,7 @@ ALL_ITEMS: dict[str, Info] = {
     "Leather Shield": Info(44, quantity=3, extra_quantity=2), #ITEM_EQUIP_SHIELD_LEATHER_SHIELD
     "Tempest Shield": Info(74, quantity=2), #ITEM_EQUIP_SHIELD_TEMPEST_SHIELD
     "Bronze Shield": Info(101, extra_quantity=3, arena_quantity=1), #ITEM_EQUIP_SHIELD_BRONZE_SHIELD
-    "Scale Shield": Info(187), #ITEM_EQUIP_SHIELD_SCALE_SHIELD
+    "Scale Shield": Info(187, extra_quantity=1), #ITEM_EQUIP_SHIELD_SCALE_SHIELD
     "Light Shield": Info(190, extra_quantity=3), #ITEM_EQUIP_SHIELD_LIGHT_SHIELD
     "Silver Platter": Info(206, extra_quantity=1, medal_quantity=1), #ITEM_EQUIP_SHIELD_SILVER_PLATTER
     "Ice Shield": Info(239, quantity=3, extra_quantity=1), #ITEM_EQUIP_SHIELD_ICE_SHIELD
@@ -377,7 +377,7 @@ ALL_ITEMS: dict[str, Info] = {
     "Necklace of Immunity": Info(81, quantity=2, extra_quantity=2), #ITEM_EQUIP_ACCESSORY_POISON_RESISTANCE_NECKLACE
     "Care Riviere": Info(93, quantity=6, extra_quantity=2), #ITEM_EQUIP_ACCESSORY_SEALING_RESISTANCE_NECKLACE
     "Silver Rosary": Info(97, quantity=4), #ITEM_EQUIP_ACCESSORY_GOLD_ROSARY
-    "Skull Ring": Info(105, quantity=2), #ITEM_EQUIP_ACCESSORY_SKULL_RING
+    "Skull Ring": Info(105, quantity=2, extra_quantity=1), #ITEM_EQUIP_ACCESSORY_SKULL_RING
     "Ruby Wristband": Info(106, extra_quantity=4), #ITEM_EQUIP_ACCESSORY_RUBY_WRISTBAND
     "Leg Warmers": Info(107, quantity=2), #ITEM_EQUIP_ACCESSORY_LEG_WARMERS
     "Tough Guy Tatoo": Info(111, quantity=3), #ITEM_EQUIP_ACCESSORY_TOUGH_GUY_TATTOO
