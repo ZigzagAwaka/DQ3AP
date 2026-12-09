@@ -329,7 +329,7 @@ void APClient::RegisterAllOptionsCallbacks()
         "victory_goal", "aliahan_king_special_gifts", "ramia_settings",
         "shiny_spots_sanity", "rare_items_fast_animation", "shop_sanity",
         "required_medals_amount", "trials_edits", "death_link",
-        "medal_rewards_sanity", "arena_rewards_sanity"
+        "medal_rewards_sanity", "arena_rewards_sanity", "skip_personality_quiz"
     };
     for (int i = 0; i < optionNames.size(); i++)
     {

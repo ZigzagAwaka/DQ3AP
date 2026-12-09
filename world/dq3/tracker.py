@@ -4,6 +4,9 @@ from typing import Any
 import re
 
 
+# The latest overworld map tracker index
+latest_overworld = 0
+
 # Gets the map from the area prefix 'C', for big towns and castles
 def get_map_castle(area_id, map_type, map_id, map_section):
     if area_id == "01": # Aliahan
@@ -298,15 +301,256 @@ def get_map_dungeon(area_id, map_type, map_id, map_section):
                     return 18
                 return 19
         return 15
+    if area_id == "04": # Skyfell Tower
+        if map_type == "R":
+            if map_id == "02":
+                return 45
+            if map_id == "03":
+                return 44
+            if map_id == "04":
+                return 43
+            if map_id == "05":
+                return 42
+            if map_id == "06":
+                return 41
+        return 46
+    if area_id == "05": # Underground Lake
+        if map_type == "R":
+            if map_id == "02":
+                if map_section == "02":
+                    return 38
+                return 37
+            if map_id == "03":
+                return 39
+            if map_id == "04":
+                return 40
+        return 36
+    if area_id == "06": # Pyramid
+        if map_type == "R":
+            if map_id == "01":
+                return 68
+            if map_id == "02":
+                return 67
+            if map_id == "03":
+                return 66
+            if map_id == "04":
+                return 65
+            if map_id == "05":
+                return 64
+            if map_id == "06":
+                return 70
+            if map_id == "07":
+                return 71
+        return 69
+    if area_id == "07": # Kidnapper's Cave
+        if map_type == "R":
+            if map_id == "02":
+                return 81
+        return 80
+    if area_id == "08": # Tower of Transcendence
+        if map_type == "R":
+            if map_id == "02":
+                return 90
+            if map_id == "03":
+                return 89
+            if map_id == "04":
+                return 88
+            if map_id == "05":
+                return 87
+        return 91
+    if area_id == "09": # Gaia's Navel
+        if map_type == "R":
+            if map_id == "01":
+                if map_section in ("02", "03"):
+                    return 177
+            if map_id == "02":
+                return 177
+            if map_id == "03":
+                return 178
+            if map_id == "04":
+                return 179
+        return 176
+    if area_id == "10": # Orochi's Lair
+        if map_type == "R":
+            if map_id == "02":
+                return 98
+        return 97
+    if area_id == "11": # Fifer's Spire
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 128
+            if map_id == "02":
+                return 127
+            if map_id == "03":
+                return 126
+            if map_id == "04":
+                return 125
+            if map_id == "05":
+                return 124
+        return 129
+    if area_id == "12": # Manoza Cave
+        if map_type == "R":
+            if map_id == "02":
+                return 168
+            if map_id == "03":
+                return 169
+            if map_id == "04":
+                return 170
+        return 167
+    if area_id == "13": # Ghost Ship
+        if map_type == "R":
+            if map_id == "02":
+                return 182
+        return 181
+    if area_id == "14": # Maw of the Necrogond
+        if map_type == "R":
+            if map_id == "02":
+                return 144
+            if map_id == "03":
+                if map_section == "02":
+                    return 142
+                if map_section == "03":
+                    return 141
+                return 143
+            if map_id == "04":
+                return 140
+            if map_id == "05":
+                return 139
+            if map_id == "06":
+                return 138
+        return 145
+    if area_id == "15": # Baramos' Lair
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 151
+                if map_section == "03":
+                    return 152
+                if map_section == "04":
+                    return 153
+                if map_section == "05":
+                    return 150
+                return 154
+            if map_id == "02":
+                if map_section == "02":
+                    return 158
+                if map_section == "03":
+                    return 157
+                return 156
+            if map_id in ("03", "04"):
+                return 149
+        return 155
+    if area_id == "16": # Talontear Tunnel
+        if map_type == "R":
+            if map_id == "02":
+                return 204
+            if map_id == "03":
+                return 205
+        return 203
+    if area_id == "17": # Craggy Cave
+        if map_type == "R":
+            if map_id == "02":
+                if map_section == "02":
+                    return 218
+                return 217
+        return 216
+    if area_id == "18": # Tower of Rubiss
+        if map_type == "R":
+            if map_id == "01":
+                if map_section in ("07", "08"):
+                    return 212
+            if map_id == "02":
+                return 211
+            if map_id == "03":
+                return 210
+            if map_id == "04":
+                if map_section == "02":
+                    return 208
+                return 209
+            if map_id == "05":
+                if map_section == "02":
+                    return 206
+                return 207
+        return 213
+    if area_id == "19": # Zoma's Citadel
+        if map_type == "R":
+            if map_id == "01":
+                return 227
+            if map_id == "02":
+                return 228
+            if map_id == "03":
+                if map_section == "03":
+                    return 229
+                return 230
+            if map_id == "04":
+                return 231
+            if map_id == "05":
+                return 232
+        return 226
+    if area_id == "20": # ??? (postgame dungeon)
+        if map_type == "R":
+            if map_id == "01":
+                return 103
+            if map_id == "02":
+                return 104
+            if map_id == "03":
+                return 105
+            if map_id == "04":
+                if map_section == "02":
+                    return 111
+                return 106
+            if map_id == "05":
+                if map_section == "02":
+                    return 108
+                if map_section == "03":
+                    return 110
+                if map_section == "04":
+                    return 112
+                return 107
+            if map_id == "06":
+                return 109
+        global latest_overworld
+        latest_overworld = 102
+        return 102
+    if area_id == "21": # Citadel Tower
+        if map_type == "R":
+            if map_id == "01":
+                if map_section == "02":
+                    return 119
+            if map_id == "02":
+                return 118
+            if map_id == "03":
+                return 117
+            if map_id == "04":
+                return 116
+            if map_id == "05":
+                return 115
+        return 120
+    if area_id == "22": # Temple of Trials
+        if map_type == "R":
+            if map_id == "02":
+                return 185
+            if map_id == "03":
+                return 186
+            if map_id == "04":
+                return 187
+            if map_id == "05":
+                return 188
+            if map_id == "06":
+                return 189
+            if map_id == "07":
+                return 190
+        return 184
     return 0
 
-# Gets the map from the area prefix 'S', for special areas (dreams)
+# Gets the map from the area prefix 'S', for special areas (personality dreams)
 def get_map_special(area_id, map_type, map_id, map_section):
-    return 0
+    return 1 # No map for those areas, defaults to Aliahan
 
 # Gets the map from the area prefix 'Y', for secret spots in the overworld
 def get_map_secret(area_id, map_type, map_id, map_section):
-    return 0
+    return latest_overworld # The same overworld where this secret spot is
 
 
 # Selects the correct get_map function based on the given area type
@@ -330,9 +574,12 @@ def extract_id(data: Any) -> tuple[str, str, str, str, str] | None:
 
 # Converts the given data map id into the map index used by trackers
 def map_page_index(data: Any) -> int:
+    global latest_overworld
     if data == "MAPLIST_FIELD1":
+        latest_overworld = 0
         return 0
     if data == "MAPLIST_FIELD2":
+        latest_overworld = 191
         return 191
     extracted_map = extract_id(data)
     if extracted_map is None:

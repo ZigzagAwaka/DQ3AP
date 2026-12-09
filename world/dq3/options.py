@@ -289,6 +289,14 @@ class RareItemsFastAnimation(Toggle):
     """
     display_name = "Fast animation for rare items"
 
+class SkipPersonalityQuiz(Toggle):
+    """
+    The game usually starts with a dream sequence where you need to answer several questions to determine your personality.
+    By enabling this option, it will instead skip this scene completely and teleport you near Aliahan Castle so you can start playing faster.
+    Doing so will also select a random personality for your character.
+    """
+    display_name = "Skip Personality Quiz"
+
 # Put all options in a dataclass
 @dataclass
 class DQ3Options(PerGameCommonOptions):
@@ -316,6 +324,7 @@ class DQ3Options(PerGameCommonOptions):
     additional_traps_chance: AdditionalTrapsChance
     aliahan_king_special_gifts: AliahanKingSpecialGifts
     rare_items_fast_animation: RareItemsFastAnimation
+    skip_personality_quiz: SkipPersonalityQuiz
 
 
 # Group options by similar type (options not in a group will be displayed under the "Game Options" default group)
@@ -334,7 +343,7 @@ groups = [
     ),
     OptionGroup(
         "Misc Options",
-        [AliahanKingSpecialGifts, RareItemsFastAnimation],
+        [AliahanKingSpecialGifts, RareItemsFastAnimation, SkipPersonalityQuiz],
     ),
 ]
 
