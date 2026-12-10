@@ -73,7 +73,7 @@ class ContainerSanity(Choice):
     Choose if all the containers in the game should be filled with random items (chests, barrels, pots, sacks, storages, ...).
     Note that story related items not in chests will always be randomized.
     - Enabled: Each container will contain a random item check that could be important for progression
-    - Excluded: Only the chests will be important to check, and other containers will be excluded (forced to contain filler items). This usually excludes 668 checks
+    - Excluded: Only the chests will be important to check, and other containers will be excluded (forced to contain filler items). This usually excludes 667 checks
     """
     display_name = "Container Sanity"
     option_enabled = 0
