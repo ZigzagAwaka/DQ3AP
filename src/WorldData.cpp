@@ -748,7 +748,7 @@ const std::unordered_map<std::string, int> WorldData::locations =
     {"SEARCH_NecrogondShrine_Out_BARREL_0", 668},
     {"NecrogondShrine_House_MAIN_0_VOLUME_0110_010", 669},
     // ----- Pit of Giaga -----
-    {"SEARCH_GiagaPit_1F_Before_BARREL_0", 670},
+    //{"SEARCH_GiagaPit_1F_Before_BARREL_0", 670},
     // ----- Baramos' Lair -----
     {"SEARCH_BaramosCastle_Out_GROUND_0", 671},
     {"SEARCH_BaramosCastle_Out_TREASURE_NORMAL_0", 672},

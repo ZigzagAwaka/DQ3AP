@@ -757,7 +757,7 @@ ALL_LOCATIONS: dict[str, Info] = {
     "[Necrogond Shrine] Barrel near the right side of the shrine": Info(668), #SEARCH_NecrogondShrine_Out_BARREL_0
     "[Necrogond Shrine] Gift from Priest": Info(669), #NecrogondShrine_House_MAIN_0_VOLUME_0110_010
     # ----- Pit of Giaga -----
-    "[Pit of Giaga] Barrel in the bottom room": Info(670), #SEARCH_GiagaPit_1F_Before_BARREL_0
+    #"[Pit of Giaga] Barrel in the bottom room": Info(670), #SEARCH_GiagaPit_1F_Before_BARREL_0 # not randomized, missable
     # ----- Baramos' Lair -----
     "[Baramos' Lair] Hidden Ground in the Surroundings' top right corner garden area": Info(671), #SEARCH_BaramosCastle_Out_GROUND_0
     "[Baramos' Lair] Chest on the Surroundings' roof above the first entrance": Info(672), #SEARCH_BaramosCastle_Out_TREASURE_NORMAL_0
