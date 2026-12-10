@@ -28,6 +28,40 @@ function DreamWaterFall_Forest_MAIN_0_SCENE_0010_010(BeginOverlap, table, ...)
 end
 
 -- AP
+local possible_personalities = {
+  "PERSONALITY_DAYDREAMER",
+  "PERSONALITY_SOCIALITE",
+  "PERSONALITY_LAZYBONES",
+  "PERSONALITY_SHOW-OFF",
+  "PERSONALITY_PLUGGER",
+  "PERSONALITY_DRUDGE",
+  "PERSONALITY_TOUGH_COOKIE",
+  "PERSONALITY_NARCISSIST",
+  "PERSONALITY_SORE_LOSER",
+  "PERSONALITY_SCATTERBRAIN",
+  "PERSONALITY_STAIGHT_ARROW",
+  "PERSONALITY_MULT",
+  "PERSONALITY_CRYBABY",
+  "PERSONALITY_LONE_WOLF",
+  "PERSONALITY_LOUT",
+  "PERSONALITY_FREE_SPIRIT",
+  "PERSONALITY_SLIPPERY_DEVIL",
+  "PERSONALITY_SHRINKING_VIOLET",
+  "PERSONALITY_EGGHEAD",
+  "PERSONALITY_WIMP",
+  "PERSONALITY_SPOILT_BRAT",
+  "PERSONALITY_PARAGON",
+  "PERSONALITY_KLUTZ",
+  "PERSONALITY_THUG",
+  "PERSONALITY_IDEALIST",
+  "PERSONALITY_DAREDEVIL",
+  "PERSONALITY_LOTHARIO",
+  "PERSONALITY_WIT",
+  "PERSONALITY_CLOWN",
+  "PERSONALITY_GOOD_EGG",
+  "PERSONALITY_HAPPY_CAMPER",
+}
+
 function SkipPersonalityQuiz()
   AP.Log("DreamWaterFall_Forest_MAIN_0_SCENE_0010_010: Skipping personality quiz")
   DisableEventFastForwardUI()
@@ -42,7 +76,11 @@ function SkipPersonalityQuiz()
   local nextMap = "MAPLIST_C01F0101"
   RequestLoading(nextMap)
   -- Sets a random personality
-  ChangePartyMemberPersonality(0, "PERSONALITY_DAYDREAMER")
+  local personality = possible_personalities[math.random(#possible_personalities)]
+  if personality == "PERSONALITY_LOTHARIO" and CheckHeroGender() == false then
+    personality = "PERSONALITY_VAMP"
+  end
+  ChangePartyMemberPersonality(0, personality)
   ApplyHeroInitStatus()
   -- Teleportation animation
   CmdStartTravelDoor(true, true)
