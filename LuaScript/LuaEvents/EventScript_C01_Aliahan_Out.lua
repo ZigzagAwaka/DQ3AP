@@ -31,37 +31,59 @@ end
 function Aliahan_Out_MAIN_0_SCENE_0010_010(BeginOverlap, table, ...)
   eventInfo = EventStart(table, false)
   targetActorId = eventInfo[1]
-  SetPartyOpacity(1, 0)
-  SetPartyOpacity(2, 0)
-  SetPartyOpacity(3, 0)
-  SetPartyOpacity(4, 0)
-  ChangeNpcOpacity("Aliahan_Out_HerosMother_01_L1", 0, 0, false)
-  SetVisibleActor("BP_EF_Env_Bird_Spparow_01_2", false)
-  CmdPlayEventSequencePrevChangeMap(0, GetCurrentMapId(), nil, nil, nil, false)
-  SetDispMiniMap(false)
-  EnableCameraLag(false)
-  SetPlayerLocation({
-    X = 6800,
-    Y = 8400,
-    Z = 90
-  })
-  TurnParty(1, 0)
-  SetPartyOpacity(1, 1)
-  SetPartyOpacity(2, 1)
-  SetPartyOpacity(3, 1)
-  SetPartyOpacity(4, 1)
-  ChangeNpcOpacity("Aliahan_Out_HerosMother_01_L1", 1, 0, false)
-  WaitFrame(1)
-  CmdChangeTraceCamera(CAMERA_BLEND_LINEAR, 0, 1)
-  EnableCameraLag(true)
-  CmdFadeIn(EFadingPriorityTopMost, 0.5)
-  CmdMessage("NPC_TALK_Aliahan_Out_MAIN_0_SCENE_0010_010_1")
-  CmdEventClosingMessage("NPC_TALK_Aliahan_Out_MAIN_0_SCENE_0010_010_2")
+  -- AP: skip this cutscene if the personality quiz is skipped
+  local skip_personality_quiz = AP.GetOption("skip_personality_quiz")
+  if skip_personality_quiz ~= nil and skip_personality_quiz == 1 then
+    DisableEventFastForwardUI()
+    SetDispMiniMap(false)
+    EnableCameraLag(false)
+    SetPlayerLocation({X = 6800, Y = 8400, Z = 90})
+    TurnParty(1, 0)
+    SetFlag(Flag.FE158, true)
+    SetFlag(Flag.FE159, true)
+    DestroyNpc("Aliahan_Out_HerosMother_01_L1")
+    SetFlag(Flag.FE952, true)
+    SetFlag(Flag.FE953, true)
+    WaitFrame(1)
+    CmdChangeTraceCamera(CAMERA_BLEND_LINEAR, 0, 1)
+    EnableCameraLag(true)
+    EndTravelDoor(true)
+    CmdFadeInOnInitialFadeInPostMapTransition(EFadingPriorityTopMost, 0.5, GetCurrentMapId())
+    _retry(SYS_WaitEndTravelDoor)
+  -- AP end
+  else
+    SetPartyOpacity(1, 0)
+    SetPartyOpacity(2, 0)
+    SetPartyOpacity(3, 0)
+    SetPartyOpacity(4, 0)
+    ChangeNpcOpacity("Aliahan_Out_HerosMother_01_L1", 0, 0, false)
+    SetVisibleActor("BP_EF_Env_Bird_Spparow_01_2", false)
+    CmdPlayEventSequencePrevChangeMap(0, GetCurrentMapId(), nil, nil, nil, false)
+    SetDispMiniMap(false)
+    EnableCameraLag(false)
+    SetPlayerLocation({
+      X = 6800,
+      Y = 8400,
+      Z = 90
+    })
+    TurnParty(1, 0)
+    SetPartyOpacity(1, 1)
+    SetPartyOpacity(2, 1)
+    SetPartyOpacity(3, 1)
+    SetPartyOpacity(4, 1)
+    ChangeNpcOpacity("Aliahan_Out_HerosMother_01_L1", 1, 0, false)
+    WaitFrame(1)
+    CmdChangeTraceCamera(CAMERA_BLEND_LINEAR, 0, 1)
+    EnableCameraLag(true)
+    CmdFadeIn(EFadingPriorityTopMost, 0.5)
+    CmdMessage("NPC_TALK_Aliahan_Out_MAIN_0_SCENE_0010_010_1")
+    CmdEventClosingMessage("NPC_TALK_Aliahan_Out_MAIN_0_SCENE_0010_010_2")
+  end
   CmdCallTutorialUI("INFORMATION_FIELDMENU")
   SetDisableTownNameUI()
   SetFlag(Flag.FE157, true)
   SetFlagGopEnumProgress(FlagGOPEnumProgress.MAIN_ALIAHAN_ArriveCastle, true)
-  AP.CheckLocation("STORED_INVENTORY_SIGNAL_0") -- AP
+  AP.CheckLocation("STORED_INVENTORY_SIGNAL_0") -- AP: force collect every received items from the server
   SetDispMiniMap(true)
   RequestAutoSaveFromEvent()
   EventEnd(eventInfo, "")

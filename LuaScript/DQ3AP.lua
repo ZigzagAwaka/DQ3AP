@@ -514,6 +514,7 @@ local client_options = {
   trials_edits = nil,
   medal_rewards_sanity = nil,
   arena_rewards_sanity = nil,
+  skip_personality_quiz = nil,
 }
 
 -- gets the option value if it exist or else search it in the option file

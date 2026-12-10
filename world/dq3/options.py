@@ -119,8 +119,8 @@ class ShinySpotsSanity(Choice):
     """
     Allows to choose how Shiny Spots locations are randomized, those are small shiny places in the overworld giving a pack of items when checked.
     - Vanilla: Shiny Spots in the overworld will not be randomized and will instead be vanilla
-    - One check: Shiny Spots will contain 1 random item check. This adds around 342 more checks in the game
-    - Max checks: Shiny Spots will contain as many items checks as in vanilla (between 1 and 3). This adds around 859 more checks in the game
+    - One check: Shiny Spots will contain 1 random item check. This adds around 345 more checks in the game
+    - Max checks: Shiny Spots will contain as many items checks as in vanilla (between 1 and 3). This adds around 867 more checks in the game
     """
     display_name = "Shiny Spots Sanity"
     option_vanilla = 0
@@ -274,6 +274,14 @@ class AdditionalTrapsChance(Range):
 
 # MISC OPTIONS
 
+class SkipPersonalityQuiz(Toggle):
+    """
+    The game usually starts with a dream sequence where you need to answer several questions to determine your personality.
+    By enabling this option, it will instead skip this scene completely and teleport you near Aliahan Castle so you can start playing faster.
+    Doing so will also select a random personality for your character.
+    """
+    display_name = "Skip Personality Quiz"
+
 class AliahanKingSpecialGifts(DefaultOnToggle):
     """
     Allows the scene with the Aliahan King at the start of the game to give you additionnal gifts:
@@ -289,13 +297,6 @@ class RareItemsFastAnimation(Toggle):
     """
     display_name = "Fast animation for rare items"
 
-class SkipPersonalityQuiz(Toggle):
-    """
-    The game usually starts with a dream sequence where you need to answer several questions to determine your personality.
-    By enabling this option, it will instead skip this scene completely and teleport you near Aliahan Castle so you can start playing faster.
-    Doing so will also select a random personality for your character.
-    """
-    display_name = "Skip Personality Quiz"
 
 # Put all options in a dataclass
 @dataclass
@@ -322,9 +323,9 @@ class DQ3Options(PerGameCommonOptions):
     shuffle_mimic: ShuffleMimicTraps
     shuffle_pandorabox: ShufflePandoraBoxTraps
     additional_traps_chance: AdditionalTrapsChance
+    skip_personality_quiz: SkipPersonalityQuiz
     aliahan_king_special_gifts: AliahanKingSpecialGifts
     rare_items_fast_animation: RareItemsFastAnimation
-    skip_personality_quiz: SkipPersonalityQuiz
 
 
 # Group options by similar type (options not in a group will be displayed under the "Game Options" default group)
@@ -343,7 +344,7 @@ groups = [
     ),
     OptionGroup(
         "Misc Options",
-        [AliahanKingSpecialGifts, RareItemsFastAnimation, SkipPersonalityQuiz],
+        [SkipPersonalityQuiz, AliahanKingSpecialGifts, RareItemsFastAnimation],
     ),
 ]
 
