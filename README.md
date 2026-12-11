@@ -117,10 +117,12 @@ Universal Tracker installation and usage :
 - Make sure your current `.yaml` file, used for the generated world, is correctly located in the `Players` folder of your Archipelago installation
 - You can now open `Universal Tracker` on the Archipelago Launcher
 - Connect to the hosted room by providing the room's port in the top input bar and click "Connect", then enter your current player name on the bottom input bar and press enter
-- You will then be prompted to select the maps pack zip file, it is optional, you can cancel if you don't want or need to use the Map Page feature of this tracker. If so, you will be able to see a page listing all your currently available checks
+- You will then be prompted to select the maps pack zip file, **it is optional**, you can cancel if you don't want or need to use the Map Page feature of this tracker. If so, you will be able to see a page listing all your currently available checks
 - If instead you want to use the Map Page, select your downloaded `DQ3MapsPack.zip` file and you will also be able to see the map page (auto tab and track your current location and progression)
 
-<img src="https://raw.githubusercontent.com/ZigzagAwaka/DQ3AP/main/Images/tracker.PNG" width="600"/>
+<p align="center">
+    <img src="https://raw.githubusercontent.com/ZigzagAwaka/DQ3AP/main/Images/tracker.PNG" width="400"/>
+</p>
 
 If the Monster Arena sanity option is enabled, you may need a guide listing where every friendly monsters is located and what is needed to access them. In this case you can check [this](https://docs.google.com/spreadsheets/d/1Wl7z3DinbxkhSHKXUqvQIIYqq-rmdbgGIyLV3l5KEXQ/edit?usp=sharing).
 
