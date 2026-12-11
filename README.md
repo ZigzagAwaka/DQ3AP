@@ -31,11 +31,11 @@ When the setup is finished, you can open the game on Steam to see a new separate
 ## Useful informations
 ### What does randomization do to this game ?
 
-In Dragon Quest III HD-2D Remake, all obtainable items (usable items, equipment, gold, ...) are shuffled into the multiworld. From chests to barrels, pots, bookshelves and important NPC events, you'll have a great time figuring out a route to complete your goal !
+In Dragon Quest III HD-2D Remake, **all obtainable items** (usable items, equipment, gold, ...) **are shuffled into the multiworld**. From chests to barrels, pots, bookshelves and important NPC events, you'll have a great time figuring out a route to complete your goal !
 
 Options to choose which locations are randomized, excluded or vanilla are available for those who want to configure some things before playing.
 
-With the default options, seeds will generate around 1038 checks but as postgame locations are excluded by default the real number is more close to 978 mandatory checks. Seeds that excludes Alefgard will be around 823 mandatory checks. And seeds that excludes some containers will be even shorter, such as somewhere around 156 with every containers excluded except chests.
+With the default options, *seeds will generate around 1038 checks* but as postgame locations are excluded by default the real number is more close to 978 mandatory checks. Seeds that excludes Alefgard will be around 823 mandatory checks. And seeds that excludes some containers will be even shorter, such as somewhere around 156 with every containers excluded except chests.
 The checks amount will be bigger when enabling specific sanity options, for example with every possible options enabled it can go as high as 2448.
 
 ### What is the goal of the game when randomized ?
@@ -60,13 +60,13 @@ All obtainable items (equipments, keys, usable items, ...) can be placed in othe
 
 Some "in game events" are also treated as items for Archipelago such as getting the Ship, Ramia and traps, this means those can also be obtained like items if they are randomized.
 
-Overworld maps and enemy drops are not randomized for now.
+Overworld maps, enemy drops and missable items are not randomized.
 
 ### What does another world's item look like in the game ?
 
 Multiworld items appear as an **Archipelago medal** sprite when you collect them. The game will also display a message when you get it.
 
-<img src="https://raw.githubusercontent.com/ZigzagAwaka/DQ3AP/main/Images/Archipelago_Item_Animated.gif" width="32"/>
+<img src="https://raw.githubusercontent.com/ZigzagAwaka/DQ3AP/main/Images/Archipelago_Item_Animated.gif" width="50"/>
 
 Collecting this item will trigger the Archipelago server to send back the corresponding item to the correct player.
 
@@ -95,7 +95,7 @@ You can play in singleplayer by generating a world with only this game, then con
 
 If you don't want to walk back to previous areas, then you can use Zoom to warp to any previously explored areas. This is the same as in a regular non-randomized game.
 
-Also, Zoom, among other field spells/abilities, is unlocked from the start of the game so you can use it right away.
+Also, Zoom (among other field spells/abilities) is unlocked from the start of the game so you can use it right away.
 
 ### What about saving ?
 
@@ -109,9 +109,20 @@ Loading the latest auto save may also be used to prevent you from losing items a
 
 ### Is there a location tracker available ?
 
-For this, you can use [Universal Tracker](https://github.com/FarisTheAncient/Archipelago/releases?q=Tracker). Just make sure you have correctly installed the apworld file before using this tracker.
+For this, you can use [Universal Tracker](https://github.com/FarisTheAncient/Archipelago/releases?q=Tracker). The maps pack is available to download here: [DQ3MapsPack.zip](https://drive.google.com/drive/folders/1kJISb2zBOb5htupYTI1IxMnmUiRMWeLQ?usp=sharing).
 
-If the Monster Arena sanity option is enabled, you may need a guide listing where every friendly monsters is located and what is needed to access them. In this case you can check [this](https://docs.google.com/spreadsheets/d/18Ha_gwWw1AIt7JfBpmHKLs3QPCDGcY74n75hPEspz8g/edit?usp=sharing).
+Universal Tracker installation and usage :
+
+- Make sure you have correctly installed both `tracker.apworld` and `dq3.apworld`.
+- Make sure your current `.yaml` file, used for the generated world, is correctly located in the `Players` folder of your Archipelago installation
+- You can now open `Universal Tracker` on the Archipelago Launcher
+- Connect to the hosted room by providing the room's port in the top input bar and click "Connect", then enter your current player name on the bottom input bar and press enter
+- You will then be prompted to select the maps pack zip file, it is optional, you can cancel if you don't want or need to use the Map Page feature of this tracker. If so, you will be able to see a page listing all your currently available checks
+- If instead you want to use the Map Page, select your downloaded `DQ3MapsPack.zip` file and you will also be able to see the map page (auto tab and track your current location and progression)
+
+<img src="https://raw.githubusercontent.com/ZigzagAwaka/DQ3AP/main/Images/tracker.PNG" width="600"/>
+
+If the Monster Arena sanity option is enabled, you may need a guide listing where every friendly monsters is located and what is needed to access them. In this case you can check [this](https://docs.google.com/spreadsheets/d/1Wl7z3DinbxkhSHKXUqvQIIYqq-rmdbgGIyLV3l5KEXQ/edit?usp=sharing).
 
 ### What about other mods compatibility ?
 

@@ -30,6 +30,8 @@ Other than every modifications related to the Archipelago server, DQ3AP also edi
 
 - The spell "Peep" has been reworked as it's vanilla effect didn't properly reflect the randomized item located in the checked chest. It can now be used to instantly collect any new received items from the server, meaning it is a way to receive available items on demand.
 
+- An option has been added to skip the introduction "personality quiz" scene at the start of the game. Enabling it will select a random personality for your character and teleport you near Aliahan Castle.
+
 ## List for progression and logic
 
 This array simply lists what item is needed to unlock what parts of the game.
